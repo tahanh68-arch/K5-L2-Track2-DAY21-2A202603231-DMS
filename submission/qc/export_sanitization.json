@@ -1,0 +1,54 @@
+{
+  "after": [
+    {
+      "file": "day21-g01-landmark-g01-c1.zip",
+      "original_sha256": "1423982d1f6fa4e56dbcbfdff7b5c3a4cf6590d17b05ec6827e0a4abe72166bb",
+      "sanitized_sha256": "b29e806e410ee5826f3931ee98c1cdb13c34324322fb0cf528593b3b2044e4b3",
+      "annotation_elements_unchanged": true
+    },
+    {
+      "file": "day21-g01-landmark-g01-c2.zip",
+      "original_sha256": "4f1f9d6de45d9f380e1173f3d689f8818d69a0cf437762b233c491b419b92708",
+      "sanitized_sha256": "bd272b6693b7cd9ef6a3d42caf9f693f7207165af9c09e3046f01be7e1722817",
+      "annotation_elements_unchanged": true
+    },
+    {
+      "file": "day21-g01-landmark-g01-c3.zip",
+      "original_sha256": "4d689c375ea0b543ded5892453cf01280bb384ae17a453c5da1f61f2fc89f7d9",
+      "sanitized_sha256": "c53ddc2bdab50742c66d0c34d7b5eea7bc052dc6f8c6bb65059f2011fa50326b",
+      "annotation_elements_unchanged": true
+    },
+    {
+      "file": "day21-g01-state-g01-c1.zip",
+      "original_sha256": "51f3b8d7f7de9776ae3ec78201d76dda1d62cbb279f6ae4d8e7d4d6863896a91",
+      "sanitized_sha256": "9f37388188b6074387a2b87679b64d98caf406ed854494ced6b1e625bbde1511",
+      "annotation_elements_unchanged": true
+    },
+    {
+      "file": "day21-g01-state-g01-c2.zip",
+      "original_sha256": "6382d69924ffc2135351e7ab48f9f2bce38f9503072f83407711fdb4f103996c",
+      "sanitized_sha256": "57a8e2201897371a6f23291a731d586273db2a9b26e9a89150c7cff172adf51f",
+      "annotation_elements_unchanged": true
+    },
+    {
+      "file": "day21-g01-state-g01-c3.zip",
+      "original_sha256": "8159a7b3ff6ceac28863ad7512e312498d25903636345d1f8f5583c555ab6917",
+      "sanitized_sha256": "f7647d4ff84eec478170bc2e054a72b80f088f3acde04321510adfb3aa439e3e",
+      "annotation_elements_unchanged": true
+    }
+  ],
+  "overlap": [
+    {
+      "file": "day21-g01-landmark-g01-c1-r2.zip",
+      "original_sha256": "09edc8cfd1ca829cb49bb42764037bda7e74223850b03de25c5446a27818396a",
+      "sanitized_sha256": "0a88eee716f1b4e119e2f6491d645347b43be18b1c47606e8b770097d2b8683a",
+      "annotation_elements_unchanged": true
+    },
+    {
+      "file": "day21-g01-state-g01-c1-r2.zip",
+      "original_sha256": "9518865b9cd1f2a104ff4a41079e4de551bf0be734b4a68a7e2c8bff4ae0295e",
+      "sanitized_sha256": "1ad6ff3f8f39d50b8aec777f41c4083d1e841a8d917533295f7249f8d4b9407b",
+      "annotation_elements_unchanged": true
+    }
+  ]
+}

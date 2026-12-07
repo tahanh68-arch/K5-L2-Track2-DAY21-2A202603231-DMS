@@ -1,0 +1,17 @@
+{
+  "flags_before": 7,
+  "flags_after": 7,
+  "resolved": 0,
+  "new": 0,
+  "remaining": 7,
+  "primary_landmark_points_changed": 86,
+  "changed_points_by_clip": {
+    "g01-c1r": 24,
+    "g01-c3": 27,
+    "g01-c3r": 35
+  },
+  "accepted_review_flags": 7,
+  "unresolved_after": 0,
+  "confirmed_label_errors_after": 0,
+  "note": "Coordinates changed while the 7 accepted review flags remain. Flag counts are not accuracy."
+}

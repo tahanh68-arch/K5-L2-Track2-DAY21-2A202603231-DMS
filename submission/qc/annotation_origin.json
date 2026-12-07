@@ -1,0 +1,16 @@
+{
+  "before": "initial assisted annotation exported from CVAT; historical snapshot",
+  "after": "members reviewed and edited final CVAT annotations, confirmed by user",
+  "independent_human_annotation": true,
+  "independence_evidence": "user confirmation in chat on 2026-12-07",
+  "overlap_annotator": "Đinh Tuấn Thành",
+  "primary_c1_annotator": "Phí Minh Quân",
+  "review_confirmed_by_user": true,
+  "adjudicated_reference": "final primary annotations on CVAT",
+  "real_dataset_gold_used": false,
+  "primary_tracks": 3,
+  "primary_landmark_images": 12,
+  "primary_landmark_points": 600,
+  "cv_at_source_field_note": "Existing CVAT source flags may remain auto after manual edits; provenance here records the user confirmation separately.",
+  "public_export_metadata": "owner/assignee personal fields and URLs blank; task/job IDs zero; annotation elements unchanged"
+}

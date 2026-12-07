@@ -1,0 +1,5 @@
+clip_id,frame,fields,primary,overlap,adjudication,reviewer,reviewed_at,confirmation_basis
+g01-c1,78,mouth,mouth=talk,mouth=closed,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1,86,mouth,mouth=talk,mouth=closed,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1,94,mouth,mouth=talk,mouth=closed,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1,102,mouth,mouth=talk,mouth=closed,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question

@@ -1,0 +1,23 @@
+layers:
+- name: A_state_frames
+  sample_n: 1432
+  confirmed_errors: 0
+- name: A_landmark_points
+  sample_n: 600
+  confirmed_errors: 0
+- name: B_events
+  sample_n: 3
+  confirmed_errors: 0
+permission_ok: true
+reference_ok: false
+guideline_ok: true
+coverage_ok: true
+review_complete: false
+notes:
+- After reference is the final primary CVAT annotation selected by the group; not
+  dataset gold.
+- The user confirmed independent c1-r2 annotation, cross-review of all 7 flags and
+  current primary as final.
+- 7 review flags are accepted cases, not confirmed label errors. Clip-end pending
+  event excluded from confirmed-event denominator.
+- Zero adjudicated errors on the reviewed sample is not a measured accuracy claim.

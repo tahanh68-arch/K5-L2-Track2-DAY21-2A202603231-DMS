@@ -2,7 +2,71 @@
 
 Machine: macOS 26 (Darwin 25.5, Apple Silicon). CVAT Community 2.75.1 (Docker, localhost:8080). No GPU.
 
+## Repository reading check (2026-12-07, Windows)
+
+Current interpreter: Python 3.15 (system installation). Dependencies have not been installed in this clone.
+
+| Command | Result |
+|---|---|
+| `python -m pytest -q` | Exit 1: `No module named pytest`; tests did not run. |
+| `python -m dms_lab demo rehearse --mode offline` | Exit 1: `No module named 'yaml'`; rehearsal did not run. |
+
+No live CVAT checks were run. These startup failures do not establish a defect in the toolkit.
+
+## Group g01 setup (2026-12-07, Windows)
+
+Installed repo-local Python 3.13.17 venv, requirements.txt and local FFmpeg/FFprobe. CVAT localhost:8080 reports 2.81.0.
+
+| Check | Result |
+|---|---|
+| `prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21` | All 3 videos: 480 frames, CFR30, valid SHA-256; no manifest errors. |
+| `preflight --cvat on` | 29 checks, 0 FAIL, 1 WARN: CVAT 2.81.0 differs from tested 2.75. Authentication and required formats pass. |
+| `python -m pytest -q --basetemp ../.qa-day21-g01-ffmpeg-20261207 --tb=short` (venv, FFmpeg/FFprobe on PATH, PYTHONUTF8=1) | 84 passed, 1 skipped in 19.66 s; skipped test requires live demo. |
+| `demo rehearse --mode offline` | PASS: expected flags before 4, after 2; resolved 2, new 0. Fixture pipeline only, not group results. |
+| `create-tasks --clips all` and `--clips c1 --replica 2` | Both dry-runs pass with no missing media. |
+| Same task commands with user-authorized `--apply` | Created 6 primary tasks + 2 overlap tasks under day21-g01 only. Second invocation reused the 2 projects and merged tasks.json. |
+| Read-back of all 8 tasks | Correct names and sizes (480 video frames; 4 primary landmark images; 3 overlap images). verify_task_media passed, including sampled video pixels and image-name ordering. Responsible-person subsets saved and read back with correct Unicode. All annotation object counts are 0. |
+
+The initial pytest run could not access the system pytest temp directory. A temp directory inside this git clone then
+caused 10 acquisition tests to refuse their test roots as designed. Moving --basetemp outside git, within the workspace,
+resolved those environment issues. Without FFmpeg on PATH, the intermediate result was 78 passed, 7 skipped; the final
+run above includes the 6 media tests. No source-code changes were needed.
+
+No live demo rehearsal was run (authorization was for g01 tasks). Group annotation, independent overlap labels,
+before/after exports, agreement and QC decisions are not yet available. No group quality or accuracy result is claimed.
+
+## Git handoff preparation (2026-12-07, Windows)
+
+Before creating the three member handoffs: `python -m pytest -q --basetemp ../.qa-day21-handoff-20261207 --tb=short`
+returned 78 passed, 7 skipped in 1.08 s (6 media tests without FFmpeg on PATH, 1 live demo test).
+`python -m dms_lab demo rehearse --mode offline` passed with expected fixture flags 4 -> 2, no new flags.
+These checks do not change the group's annotation/QC results. No live demo writes were performed.
+
+## Group g01 final user revision and QC details (2026-12-07, Windows)
+
+This section supersedes the setup-only state above. All operations in this revision read CVAT annotations; no labels
+were overwritten after the user reported finishing their edits.
+
+| Check | Result |
+|---|---|
+| Fresh CVAT export | 6 primary + 2 overlap annotations-only ZIPs saved under a new timestamped directory; earlier raw exports preserved. |
+| Sanitization | Owner/assignee personal fields and server URLs removed, task/job IDs zeroed in derived copies; annotation-element signatures unchanged; raw SHA-256 preserved. |
+| Normalize final primary | 1,440 state frames, 600 landmark points, 12 faces, 4 events, 26 unknown intervals; no normalization issues or missing exports. |
+| Check final primary | 0 blocker, 0 error, 7 review (6 VISIBILITY_MIN, 1 clip-end EVENT_DURATION). |
+| Independent overlap, confirmed by user | 480 frames and 150 points; state disagreement 4/480; landmark disagreements 17/150; NME 0.01117445; event TP=2, FP=0, FN=0, F1=1.0. These are agreement metrics, not accuracy. |
+| Annotation changes | 86 primary points changed from the previous snapshot: c1r 24, c3 27, c3r 35. Before/after flags remain 7/7; no false claim of resolved flags. |
+| Cross-review and reference | User confirmed independent member annotation, acceptance of all 7 pending/occlusion cases, and current primary CVAT version as final. Reviewers: Quan for Thanh, Thanh for Hung, Hung for Quan; confirmations recorded in submission/qc. |
+| QC CLI | Historical before Hold; final after Release on the reviewed sample, using the group-adjudicated reference, not instructor gold. Confirmed-error rates are not measured accuracy. |
+| Latest pytest | `python -m pytest -q --basetemp ../.qa-day21-user-revision-20261207 --tb=short`: 78 passed, 7 skipped in 1.24 s. FFmpeg absent from this invocation's PATH: 6 media tests skipped; the live demo test also skipped. |
+| Latest offline rehearsal | PASS: demo fixture flags 4 -> 2, no new flags; not evidence about g01 annotation quality or a live round-trip. |
+
+Environment limitation encountered after the earlier 84-pass run: Windows Application Control blocked FFmpeg
+execution and the MediaPipe native library (WinError 4551). A run with FFmpeg on PATH had 78 passed, 1 skipped,
+6 media failures at process startup. No security policy was changed or disabled. Local OpenCV inference and
+normalize/check/compare/qc worked. The final user-revised artifacts do not require running those blocked binaries.
+
 ## Kiểm lại sau khi sửa xác thực và rubric ngày 06/12/2026
+
 
 | Phần kiểm | Kết quả |
 |---|---|
@@ -111,7 +175,7 @@ hands-on UI work moved to student exploration E1–E7 (`STUDENT_LAB.md` §5.1).
 
 | Check | Result |
 |---|---|
-| R05 sign-off | instructor checked task 72 at `corrected`; recorded in private `reference/review.yaml` (state_reference: approved) |
+| R05 sign-off | instructor checked task at `corrected`; recorded in private `reference/review.yaml` (state_reference: approved) |
 | Bug found by running the class commands on the private root | `export`/`normalize` used the student `data/manifests` (FileNotFoundError). Fixed in `load_config`: a config inside a `DEMO_ROOT` defaults `paths.manifests`/`paths.prepared` to that root; test added |
 | Class command sequence (`demo/REAL_CLASS_SCRIPT.md` §2) on live CVAT | before 2 flags (EVENT_DURATION 216–240, EVENT_STATE_CONFLICT 241–275), after 0; compare 2 → 0, Rework (batch) → Release |
 | `scripts/ui_smoke_qc01.py --root` / `scripts/ui_show_check.py --root` | PASS / PASS (re-run after `demo prepare`) |
@@ -150,7 +214,7 @@ CVAT job per clip (`assignment.landmark_job_size`). The overlap replica covers c
 | Coach: hard-case coverage, same seed | 6/6 groups OK |
 | Coach: hidden tests | 20 passed |
 | Coach: grader on simulated submissions (g01) | good 96/96 auto, sloppy 57.93/96 |
-| Coach: `provision --groups g01` dry-run | 6 tasks; landmark task 12 images, `-r2` 4 images |
+| Coach: `provision --groups g01` dry-run | 6 tasks; landmark task images, `-r2` 4 images |
 
 Time estimates in `STUDENT_LAB.md` §3 are estimates, not measured on students.
 
@@ -196,3 +260,14 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Ki?m tra tr??c khi push ph?n H?ng (2026-12-07)
+
+| Ki?m tra | K?t qu? |
+|---|---|
+| `python -m pytest -q` (Python 3.13, UTF-8, th? m?c t?m ngo?i Git) | 78 passed, 7 skipped |
+| `python -m dms_lab demo rehearse --mode offline` | PASS, d?ng b? fixture t?ng h?p |
+| C3, so s?nh tr??c v? sau khi b? metadata CVAT | C?c ph?n t? annotation gi?ng nhau trong c? b?n ZIP |
+| Ki?m l?i normalize v? QC chung | Gi? k?t qu? QC t? g?i b?n giao. ?? ??i chi?u bi?n ??i nh?n c3. Ch?a ch?y l?i k?t qu? to?n nh?m t? ??ng b? c2 v? c1-r2. |
+
+Kh?ng ch?y rehearsal live trong l??t n?y.

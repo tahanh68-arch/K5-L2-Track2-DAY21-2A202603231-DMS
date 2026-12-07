@@ -1,0 +1,23 @@
+[
+  {
+    "owner": "Phí Minh Quân",
+    "clip": "g01-c1",
+    "reviewer": "Nguyễn Văn Hùng",
+    "review_confirmed_by_user": true,
+    "reviewed_at": "2026-12-07"
+  },
+  {
+    "owner": "Đinh Tuấn Thành",
+    "clip": "g01-c2",
+    "reviewer": "Phí Minh Quân",
+    "review_confirmed_by_user": true,
+    "reviewed_at": "2026-12-07"
+  },
+  {
+    "owner": "Nguyễn Văn Hùng",
+    "clip": "g01-c3",
+    "reviewer": "Đinh Tuấn Thành",
+    "review_confirmed_by_user": true,
+    "reviewed_at": "2026-12-07"
+  }
+]

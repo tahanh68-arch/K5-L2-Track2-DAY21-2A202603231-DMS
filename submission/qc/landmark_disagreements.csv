@@ -1,0 +1,18 @@
+image,clip_id,frame,point_id,skeleton,dx_px,dy_px,primary_visibility,overlap_visibility,adjudication,reviewer,reviewed_at,confirmation_basis
+g01-c1_f00024.png,g01-c1,24,12,songmui,0.73,6.46,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00024.png,g01-c1,24,13,songmui,1.27,6.63,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00024.png,g01-c1,24,47,moitrong,5.61,0.13,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00024.png,g01-c1,24,45,moitrong,5.42,0.68,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00143.png,g01-c1,143,12,songmui,1.44,9.52,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00143.png,g01-c1,143,13,songmui,1.14,13.27,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00143.png,g01-c1,143,22,matphai,5.83,1.26,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00143.png,g01-c1,143,23,matphai,2.59,6.2,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00143.png,g01-c1,143,25,matphai,3.48,5.62,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00143.png,g01-c1,143,26,matphai,5.72,0.84,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00143.png,g01-c1,143,31,moingoai,5.06,1.32,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00143.png,g01-c1,143,43,moitrong,5.55,1.1,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00143.png,g01-c1,143,49,moitrong,5.34,0.22,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00292.png,g01-c1,292,45,moitrong,5.35,0.24,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00292.png,g01-c1,292,47,moitrong,5.13,0.83,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00292.png,g01-c1,292,12,songmui,0.19,8.35,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
+g01-c1_f00292.png,g01-c1,292,13,songmui,0.65,5.62,visible,visible,retain_primary_final,Nguyễn Văn Hùng,2026-12-07,User confirmed current primary CVAT annotation is the final version after discrepancy question
